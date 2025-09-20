@@ -1,0 +1,384 @@
+{
+  "user_roles": {
+    "farmer": {
+      "permissions": [
+        "scan_animals",
+        "view_certificates",
+        "marketplace_sell",
+        "view_news",
+        "contact_vet"
+      ],
+      "dashboard_features": [
+        "animal_scanner",
+        "digital_certificates",
+        "marketplace",
+        "news_alerts",
+        "vet_directory"
+      ],
+      "primary_color": "#22c55e",
+      "icon": "\ud83c\udf3e"
+    },
+    "doctor": {
+      "permissions": [
+        "issue_certificates",
+        "video_consultation",
+        "approve_breeds",
+        "view_patient_history"
+      ],
+      "dashboard_features": [
+        "video_conference",
+        "breed_certification",
+        "patient_management",
+        "appointment_schedule"
+      ],
+      "primary_color": "#3b82f6",
+      "icon": "\ud83d\udc68\u200d\u2695\ufe0f"
+    },
+    "buyer": {
+      "permissions": [
+        "marketplace_buy",
+        "verify_certificates",
+        "contact_seller",
+        "view_livestock"
+      ],
+      "dashboard_features": [
+        "marketplace_browse",
+        "certificate_verification",
+        "purchase_history",
+        "watchlist"
+      ],
+      "primary_color": "#f59e0b",
+      "icon": "\ud83d\uded2"
+    }
+  },
+  "users": [
+    {
+      "id": "farmer_001",
+      "email": "ramesh.patel@gmail.com",
+      "password": "farmer123",
+      "role": "farmer",
+      "name": "Ramesh Patel",
+      "location": "Rajkot, Gujarat",
+      "phone": "+91 98765 43210",
+      "animals_count": 12,
+      "verification_level": "Verified"
+    },
+    {
+      "id": "doctor_001",
+      "email": "dr.priya@vetclinic.in",
+      "password": "doctor123",
+      "role": "doctor",
+      "name": "Dr. Priya Sharma",
+      "license": "VET-GUJ-12345",
+      "clinic": "Gokul Veterinary Clinic",
+      "specialization": [
+        "Cattle",
+        "Buffalo",
+        "Nutrition"
+      ],
+      "experience": "8 years",
+      "rating": 4.8,
+      "consultation_fee": "\u20b9500"
+    },
+    {
+      "id": "buyer_001",
+      "email": "suresh.dairy@gmail.com",
+      "password": "buyer123",
+      "role": "buyer",
+      "name": "Suresh Kumar",
+      "business": "Kumar Dairy Farm",
+      "location": "Hisar, Haryana",
+      "phone": "+91 98765 43211",
+      "purchase_history": 15,
+      "preferred_breeds": [
+        "Murrah",
+        "Gir",
+        "Sahiwal"
+      ]
+    }
+  ],
+  "cattle_breeds": [
+    {
+      "id": "gir",
+      "name": "Gir",
+      "type": "Milch",
+      "origin": "Gujarat",
+      "characteristics": [
+        "Grey color",
+        "Long forehead",
+        "Drooping ears",
+        "Hump on back"
+      ],
+      "milk_yield": "15-20 liters/day",
+      "weight": "385-500 kg",
+      "price_range": "\u20b945,000 - \u20b975,000",
+      "image": "gir_cow.jpg",
+      "confidence": 0.95
+    },
+    {
+      "id": "sahiwal",
+      "name": "Sahiwal",
+      "type": "Milch",
+      "origin": "Punjab",
+      "characteristics": [
+        "Reddish dun color",
+        "Loose skin",
+        "Long body",
+        "Excellent milk producer"
+      ],
+      "milk_yield": "20-25 liters/day",
+      "weight": "400-500 kg",
+      "price_range": "\u20b960,000 - \u20b990,000",
+      "image": "sahiwal.jpg",
+      "confidence": 0.97
+    },
+    {
+      "id": "holstein_friesian",
+      "name": "Holstein Friesian",
+      "type": "Dairy Cow",
+      "origin": "Netherlands",
+      "characteristics": [
+        "Black and white patches",
+        "Large size",
+        "High milk yield"
+      ],
+      "milk_yield": "25-30 liters/day",
+      "weight": "600-700 kg",
+      "price_range": "\u20b980,000 - \u20b91,20,000",
+      "image": "holstein.jpg",
+      "confidence": 0.93
+    }
+  ],
+  "buffalo_breeds": [
+    {
+      "id": "murrah",
+      "name": "Murrah Buffalo",
+      "type": "Dairy Buffalo",
+      "origin": "Haryana",
+      "characteristics": [
+        "Jet black color",
+        "Curled horns",
+        "Heavy body",
+        "Highest milk yield"
+      ],
+      "milk_yield": "12-18 liters/day",
+      "weight": "500-800 kg",
+      "price_range": "\u20b960,000 - \u20b990,000",
+      "image": "murrah.jpg",
+      "confidence": 0.96
+    }
+  ],
+  "marketplace_listings": [
+    {
+      "id": "listing001",
+      "animal_id": "PASHU-GIR-001",
+      "breed": "Gir Cow",
+      "type": "Indigenous Cattle",
+      "age": "3 years",
+      "gender": "Female",
+      "price": "\u20b945,000 - \u20b975,000",
+      "actual_price": "\u20b968,000",
+      "location": "Rajkot, Gujarat",
+      "seller_id": "farmer_001",
+      "seller": "Ramesh Patel",
+      "contact": "+91 98765 43210",
+      "milk_yield": "A2 milk 10-15L/day",
+      "features": [
+        "High milk yield: 25-30L/day",
+        "Large size: 600-700kg",
+        "Black and white patches"
+      ],
+      "verification_status": "AI + Vet Verified",
+      "certificate_id": "VET-2025-001",
+      "health_score": "95/100",
+      "last_checkup": "2025-09-12",
+      "images": [
+        "gir1.jpg",
+        "gir2.jpg"
+      ],
+      "description": "Healthy Gir cow with excellent milk production. Vaccinated and certified by veterinarian.",
+      "posted_date": "2025-09-15"
+    },
+    {
+      "id": "listing002",
+      "animal_id": "PASHU-MURRAH-002",
+      "breed": "Murrah Buffalo",
+      "type": "Dairy Buffalo",
+      "age": "4 years",
+      "gender": "Female",
+      "price": "\u20b960,000 - \u20b990,000",
+      "actual_price": "\u20b985,000",
+      "location": "Hisar, Haryana",
+      "seller_id": "farmer_002",
+      "seller": "Suresh Yadav",
+      "contact": "+91 98765 43212",
+      "milk_yield": "Rich milk 12-18L/day",
+      "features": [
+        "Rich milk: 12-18L/day",
+        "High fat content",
+        "Black color with curved horns"
+      ],
+      "verification_status": "AI + Vet Verified",
+      "certificate_id": "VET-2025-002",
+      "health_score": "98/100",
+      "last_checkup": "2025-09-10",
+      "images": [
+        "murrah1.jpg",
+        "murrah2.jpg"
+      ],
+      "description": "Premium Murrah buffalo with high fat content milk. Excellent for dairy business.",
+      "posted_date": "2025-09-14"
+    },
+    {
+      "id": "listing003",
+      "animal_id": "PASHU-HOLSTEIN-003",
+      "breed": "Holstein Friesian",
+      "type": "Dairy Cow",
+      "age": "2.5 years",
+      "gender": "Female",
+      "price": "\u20b980,000 - \u20b91,20,000",
+      "actual_price": "\u20b995,000",
+      "location": "Karnal, Haryana",
+      "seller_id": "farmer_003",
+      "seller": "Rajinder Singh",
+      "contact": "+91 98765 43213",
+      "milk_yield": "High yield 25-30L/day",
+      "features": [
+        "High milk yield: 25-30L/day",
+        "Large size: 600-700kg",
+        "Black and white patches"
+      ],
+      "verification_status": "AI + Vet Verified",
+      "certificate_id": "VET-2025-003",
+      "health_score": "92/100",
+      "last_checkup": "2025-09-08",
+      "images": [
+        "holstein1.jpg",
+        "holstein2.jpg"
+      ],
+      "description": "High yielding Holstein Friesian cow perfect for commercial dairy operations.",
+      "posted_date": "2025-09-13"
+    }
+  ],
+  "veterinary_certificates": [
+    {
+      "certificate_id": "VET-2025-001",
+      "animal_id": "PASHU-GIR-001",
+      "breed": "Gir",
+      "owner": "Ramesh Patel",
+      "farm_location": "Rajkot, Gujarat",
+      "vet_name": "Dr. Priya Sharma",
+      "vet_license": "VET-GUJ-12345",
+      "vet_contact": "+91 98765 43210",
+      "verification_date": "2025-09-12",
+      "health_status": "Healthy",
+      "status": "approved",
+      "vaccinations": [
+        {
+          "vaccine": "FMD (Foot & Mouth Disease)",
+          "date": "2025-08-15",
+          "batch_number": "FMD2025-B123",
+          "next_due": "2026-02-15"
+        }
+      ],
+      "physical_examination": {
+        "weight": "420 kg",
+        "temperature": "101.2\u00b0F",
+        "pulse": "68 bpm",
+        "body_condition": "Good"
+      },
+      "qr_code": "VET2025001QR",
+      "valid_until": "2026-09-12"
+    },
+    {
+      "certificate_id": "VET-2025-002",
+      "animal_id": "PASHU-MURRAH-002",
+      "breed": "Murrah Buffalo",
+      "owner": "Suresh Yadav",
+      "farm_location": "Hisar, Haryana",
+      "vet_name": "Dr. Rajesh Gupta",
+      "vet_license": "VET-HAR-67890",
+      "verification_date": "2025-09-10",
+      "health_status": "Healthy",
+      "status": "approved",
+      "qr_code": "VET2025002QR",
+      "valid_until": "2026-09-10"
+    },
+    {
+      "certificate_id": "VET-2025-003",
+      "animal_id": "PASHU-HOLSTEIN-003",
+      "breed": "Holstein Friesian",
+      "owner": "Rajinder Singh",
+      "farm_location": "Karnal, Haryana",
+      "vet_name": "Dr. Priya Sharma",
+      "vet_license": "VET-GUJ-12345",
+      "verification_date": "2025-09-08",
+      "health_status": "Healthy",
+      "status": "pending",
+      "qr_code": "VET2025003QR",
+      "valid_until": "2026-09-08"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt001",
+      "farmer_name": "Ram Kumar",
+      "animal_type": "Holstein Friesian",
+      "purpose": "Health Check",
+      "date": "2025-09-20",
+      "time": "2:00 PM",
+      "status": "upcoming",
+      "contact": "+91 98765 43214"
+    },
+    {
+      "id": "apt002",
+      "farmer_name": "Priya Sharma",
+      "animal_type": "Buffalo",
+      "purpose": "Vaccination Query",
+      "date": "2025-09-20",
+      "time": "4:30 PM",
+      "status": "upcoming",
+      "contact": "+91 98765 43215"
+    }
+  ],
+  "certification_requests": [
+    {
+      "id": "req001",
+      "animal_id": "PASHU-MURRAH-001",
+      "breed": "Murrah Buffalo",
+      "owner": "Rajesh Patel",
+      "location": "Gujarat",
+      "request_date": "2025-09-18",
+      "status": "pending",
+      "documents": [
+        "health_record.pdf",
+        "photos.jpg"
+      ]
+    },
+    {
+      "id": "req002",
+      "animal_id": "PASHU-GIR-002",
+      "breed": "Gir Cow",
+      "owner": "Sunita Devi",
+      "location": "Rajasthan",
+      "request_date": "2025-09-16",
+      "status": "approved",
+      "documents": [
+        "health_record.pdf",
+        "vaccination_record.pdf"
+      ]
+    }
+  ],
+  "news_alerts": [
+    {
+      "id": "NEWS-001",
+      "headline": "GST Reduction on Agricultural Equipment Benefits Farmers",
+      "summary": "Government reduces GST rates on agricultural machinery, seeds, and fertilizers",
+      "category": "Policy",
+      "priority": "High",
+      "region": "National",
+      "date": "2025-09-20",
+      "time": "06:00 AM"
+    }
+  ]
+}

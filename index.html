@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pashu Sahayak - Multi-Role AgriBreed Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Role-Based Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-content">
+            <div class="login-header">
+                <h1>🐄 Pashu Sahayak</h1>
+                <p class="tagline">Livestock Assistant Platform</p>
+                <p class="subtitle">Professional livestock management with AI recognition and digital certificates</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="role-selection">
+                    <h3>Select Your Role to Continue</h3>
+                    <div class="role-buttons">
+                        <button class="role-btn farmer-btn" data-role="farmer">
+                            <div class="role-icon">🌾</div>
+                            <div class="role-info">
+                                <h4>Continue as Farmer</h4>
+                                <p>Scan animals, manage certificates</p>
+                            </div>
+                        </button>
+                        <button class="role-btn doctor-btn" data-role="doctor">
+                            <div class="role-icon">👨‍⚕️</div>
+                            <div class="role-info">
+                                <h4>Continue as Doctor</h4>
+                                <p>Video consultations, issue certificates</p>
+                            </div>
+                        </button>
+                        <button class="role-btn buyer-btn" data-role="buyer">
+                            <div class="role-icon">🛒</div>
+                            <div class="role-info">
+                                <h4>Continue as Buyer</h4>
+                                <p>Browse marketplace, verify animals</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="demo-note">
+                    <p>✨ This is a demo version - Click any role to explore the platform</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <h1>🐄 Pashu Sahayak</h1>
+                    </div>
+                    <div class="user-info" id="userInfo">
+                        <!-- User info will be populated based on role -->
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn--outline notification-btn" id="notificationBtn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </button>
+                    <button class="btn btn--outline profile-btn" id="logoutBtn">🚪 Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <!-- Farmer Dashboard -->
+            <section id="farmer-dashboard" class="dashboard-section">
+                <div class="dashboard-welcome">
+                    <h2>🌾 Welcome, Farmer!</h2>
+                    <p>Manage your livestock with AI recognition and digital certificates</p>
+                </div>
+                
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-icon">🐄</div>
+                        <div class="stat-info">
+                            <h3 id="totalAnimals">12</h3>
+                            <p>Total Animals</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🩺</div>
+                        <div class="stat-info">
+                            <h3 id="certifiedAnimals">8</h3>
+                            <p>Certified Animals</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🥛</div>
+                        <div class="stat-info">
+                            <h3 id="dailyMilk">245L</h3>
+                            <p>Daily Milk</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3 id="monthlyIncome">₹18,400</h3>
+                            <p>Monthly Income</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="farmer-features">
+                    <div class="feature-card" onclick="app.openCameraScanner()">
+                        <div class="feature-icon">📸</div>
+                        <h3>AI Breed Scanner</h3>
+                        <p>Instant breed recognition with camera</p>
+                    </div>
+                    <div class="feature-card" onclick="app.showDigitalCertificates()">
+                        <div class="feature-icon">🩺</div>
+                        <h3>Digital Certificates</h3>
+                        <p>Veterinary certificates & QR codes</p>
+                    </div>
+                    <div class="feature-card" onclick="app.openMarketplaceSell()">
+                        <div class="feature-icon">🛒</div>
+                        <h3>Sell Animals</h3>
+                        <p>List certified livestock for sale</p>
+                    </div>
+                    <div class="feature-card" onclick="app.showNewsAlerts()">
+                        <div class="feature-icon">📰</div>
+                        <h3>News Alerts</h3>
+                        <p>Agricultural news and weather alerts</p>
+                    </div>
+                    <div class="feature-card" onclick="app.findVeterinarian()">
+                        <div class="feature-icon">👨‍⚕️</div>
+                        <h3>Find Veterinarian</h3>
+                        <p>Book appointments with verified vets</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Doctor Dashboard -->
+            <section id="doctor-dashboard" class="dashboard-section">
+                <div class="dashboard-welcome">
+                    <h2>👨‍⚕️ Welcome, Doctor!</h2>
+                    <p>Manage consultations and issue breed certifications</p>
+                </div>
+
+                <div class="doctor-layout">
+                    <div class="left-panel">
+                        <div class="consultation-section">
+                            <h3>📹 Video Consultations</h3>
+                            <div class="consultation-card">
+                                <div class="video-preview">
+                                    <div class="camera-placeholder">
+                                        <div class="camera-icon">📹</div>
+                                        <p>Video consultation ready</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn--primary btn--lg start-video-btn" onclick="app.startVideoConference()">
+                                    📹 Start Video Conference
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="appointments-section">
+                            <h3>📅 Upcoming Appointments</h3>
+                            <div class="appointments-list" id="appointmentsList">
+                                <!-- Appointments will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-panel">
+                        <div class="certification-section">
+                            <h3>📋 Breed Certification</h3>
+                            <div class="certification-actions">
+                                <button class="btn btn--primary certification-btn" onclick="app.issueCertificate()">
+                                    🩺 Issue Breed Certificate
+                                </button>
+                                <button class="btn btn--outline certification-btn" onclick="app.reviewDocumentation()">
+                                    📄 Review Documentation
+                                </button>
+                            </div>
+                            
+                            <div class="pending-approvals" onclick="app.showPendingApprovals()">
+                                <h4>⏳ Pending Breed Approvals</h4>
+                                <div class="approval-badge">
+                                    <span class="badge-count">3</span>
+                                    <span>New Requests</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-certifications">
+                            <h3>📋 Recent Certification Requests</h3>
+                            <div class="certification-list" id="certificationList">
+                                <!-- Certification requests will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buyer Dashboard -->
+            <section id="buyer-dashboard" class="dashboard-section">
+                <div class="dashboard-welcome">
+                    <h2>🛒 Welcome, Buyer!</h2>
+                    <p>Browse certified livestock marketplace</p>
+                </div>
+
+                <div class="marketplace-search">
+                    <div class="search-bar">
+                        <input type="text" class="form-control search-input" placeholder="Search for breeds..." id="searchInput">
+                        <button class="btn btn--primary search-btn" onclick="app.searchAnimals()">🔍 Search</button>
+                    </div>
+                    
+                    <div class="marketplace-filters">
+                        <select class="form-control filter-select" id="breedFilter" onchange="app.filterByBreed()">
+                            <option value="all">All Types</option>
+                            <option value="cattle">Cattle</option>
+                            <option value="buffalo">Buffalo</option>
+                            <option value="gir">Gir</option>
+                            <option value="murrah">Murrah</option>
+                            <option value="holstein">Holstein Friesian</option>
+                        </select>
+                        <select class="form-control filter-select" id="locationFilter" onchange="app.filterByLocation()">
+                            <option value="all">All Locations</option>
+                            <option value="gujarat">Gujarat</option>
+                            <option value="haryana">Haryana</option>
+                            <option value="punjab">Punjab</option>
+                        </select>
+                        <select class="form-control filter-select" id="priceFilter" onchange="app.filterByPrice()">
+                            <option value="all">All Prices</option>
+                            <option value="low">Under ₹50,000</option>
+                            <option value="mid">₹50,000 - ₹1,00,000</option>
+                            <option value="high">Above ₹1,00,000</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="livestock-catalog" id="livestockCatalog">
+                    <!-- Livestock listings will be populated here -->
+                </div>
+            </section>
+
+            <!-- Camera Scanner Section -->
+            <section id="camera-section" class="section hidden">
+                <div class="section-header">
+                    <button class="back-btn" onclick="app.goBackToDashboard()">← Back</button>
+                    <h2>📸 AI Breed Scanner</h2>
+                </div>
+                
+                <div class="camera-container">
+                    <div class="camera-preview">
+                        <div class="camera-placeholder">
+                            <div class="camera-icon">📸</div>
+                            <p>Point camera at animal for AI recognition</p>
+                        </div>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="btn btn--primary btn--lg capture-btn" onclick="app.capturePhoto()">
+                            📸 Capture & Analyze
+                        </button>
+                        <button class="btn btn--outline gallery-btn" onclick="app.uploadFromGallery()">
+                            🖼️ Upload from Gallery
+                        </button>
+                    </div>
+                </div>
+
+                <div id="scanResults" class="scan-results hidden">
+                    <div class="loading-animation">
+                        <div class="spinner"></div>
+                        <p>🤖 AI analyzing breed...</p>
+                    </div>
+                    <div class="results-content hidden" id="scanResultsContent">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Digital Certificates Section -->
+            <section id="certificates-section" class="section hidden">
+                <div class="section-header">
+                    <button class="back-btn" onclick="app.goBackToDashboard()">← Back</button>
+                    <h2>🩺 Digital Certificates</h2>
+                </div>
+                
+                <div class="certificates-grid" id="certificatesGrid">
+                    <!-- Certificates will be populated here -->
+                </div>
+            </section>
+
+            <!-- News Alerts Section -->
+            <section id="news-section" class="section hidden">
+                <div class="section-header">
+                    <button class="back-btn" onclick="app.goBackToDashboard()">← Back</button>
+                    <h2>📰 News & Alerts</h2>
+                </div>
+                
+                <div class="news-grid" id="newsGrid">
+                    <!-- News will be populated here -->
+                </div>
+            </section>
+
+            <!-- Animal Detail Modal -->
+            <div id="animalDetailModal" class="modal hidden">
+                <div class="modal-content animal-detail-content">
+                    <div class="modal-header">
+                        <h3>🐄 Animal Details</h3>
+                        <button class="close-btn" onclick="app.closeAnimalDetail()">×</button>
+                    </div>
+                    <div class="modal-body" id="animalDetailBody">
+                        <!-- Animal details will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Conference Modal -->
+            <div id="videoModal" class="modal hidden">
+                <div class="modal-content video-modal-content">
+                    <div class="video-header">
+                        <h3>📹 Video Consultation</h3>
+                        <button class="close-btn" onclick="app.endVideoCall()">×</button>
+                    </div>
+                    <div class="video-body">
+                        <div class="video-main">
+                            <div class="patient-video">
+                                <div class="video-placeholder">
+                                    <div class="video-icon">👤</div>
+                                    <p>Patient Video</p>
+                                </div>
+                            </div>
+                            <div class="doctor-video">
+                                <div class="video-placeholder small">
+                                    <div class="video-icon">👨‍⚕️</div>
+                                    <p>You</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-controls">
+                            <button class="btn btn--outline control-btn">🎤 Mute</button>
+                            <button class="btn btn--outline control-btn">📹 Video</button>
+                            <button class="btn btn--outline control-btn">📋 Notes</button>
+                            <button class="btn btn--primary control-btn" onclick="app.issueCertificate()">🩺 Issue Certificate</button>
+                            <button class="btn btn--outline control-btn end-call-btn" onclick="app.endVideoCall()">📞 End Call</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate Issue Modal -->
+            <div id="certificateIssueModal" class="modal hidden">
+                <div class="modal-content certificate-issue-content">
+                    <div class="modal-header">
+                        <h3>🩺 Issue Breed Certificate</h3>
+                        <button class="close-btn" onclick="app.closeCertificateIssue()">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="certificateForm">
+                            <div class="form-group">
+                                <label class="form-label">Animal ID</label>
+                                <input type="text" class="form-control" placeholder="PASHU-BREED-001">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Breed</label>
+                                <select class="form-control">
+                                    <option>Select Breed</option>
+                                    <option>Gir</option>
+                                    <option>Murrah Buffalo</option>
+                                    <option>Sahiwal</option>
+                                    <option>Holstein Friesian</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Owner Name</label>
+                                <input type="text" class="form-control" placeholder="Farmer's Name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Health Status</label>
+                                <select class="form-control">
+                                    <option>Healthy</option>
+                                    <option>Under Treatment</option>
+                                    <option>Recovered</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Vaccination Status</label>
+                                <textarea class="form-control" rows="3" placeholder="List all vaccinations with dates"></textarea>
+                            </div>
+                            <button type="button" class="btn btn--primary btn--full-width" onclick="app.generateCertificate()">
+                                🏆 Generate Digital Certificate
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
